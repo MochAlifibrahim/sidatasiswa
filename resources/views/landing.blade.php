@@ -368,6 +368,16 @@ Last Update: Nov 2025
         .about-content {
             text-align: center;
         }
+
+        /* Card background for About content to make text and bg centered */
+        .about-card {
+            background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+            max-width: 920px;
+            margin: 0 auto;
+            padding: 28px 36px;
+            border-radius: 14px;
+            box-shadow: 0 10px 30px rgba(16,24,40,0.06);
+        }
         
         .stats {
             display: grid;
@@ -812,25 +822,27 @@ Last Update: Nov 2025
             <div class="about-grid">
                 <!-- Left: Text Content -->
                 <div class="about-content">
-                    <p>
-                        Selamat datang di <strong>SIDATA</strong>, Sistem Informasi Data untuk SMK Wikrama Bogor. Website ini dirancang sebagai wadah komprehensif untuk mengelola data peserta didik, guru, dan staf di SMK Wikrama.
-                    </p>
-                    <p>
-                        Dengan tujuan utama memfasilitasi kelola data yang optimal, SIDATA menyediakan solusi yang menjembatani kebutuhan seluruh komunitas pendidikan di SMK Wikrama Bogor.
-                    </p>
-                    
-                    <div class="stats">
-                        <div class="stat-item">
-                            <h3>100+</h3>
-                            <p>Pengguna Aktif</p>
-                        </div>
-                        <div class="stat-item">
-                            <h3>1K+</h3>
-                            <p>Data Tersimpan</p>
-                        </div>
-                        <div class="stat-item">
-                            <h3>99%</h3>
-                            <p>Uptime</p>
+                    <div class="about-card">
+                        <p>
+                            Selamat datang di <strong>SIDATA</strong>, Sistem Informasi Data untuk SMK Wikrama Bogor. Website ini dirancang sebagai wadah komprehensif untuk mengelola data peserta didik, guru, dan staf di SMK Wikrama.
+                        </p>
+                        <p>
+                            Dengan tujuan utama memfasilitasi kelola data yang optimal, SIDATA menyediakan solusi yang menjembatani kebutuhan seluruh komunitas pendidikan di SMK Wikrama Bogor.
+                        </p>
+
+                        <div class="stats">
+                            <div class="stat-item">
+                                <h3>100+</h3>
+                                <p>Pengguna Aktif</p>
+                            </div>
+                            <div class="stat-item">
+                                <h3>1K+</h3>
+                                <p>Data Tersimpan</p>
+                            </div>
+                            <div class="stat-item">
+                                <h3>99%</h3>
+                                <p>Uptime</p>
+                            </div>
                         </div>
                     </div>
                 </div>
