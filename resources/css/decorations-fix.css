@@ -1,0 +1,232 @@
+/* ===================================
+   SOLUSI PERBAIKAN DEKORASI / SHAPE OVERLAP
+   =================================== */
+
+/* 1. HERO SECTION - Perbaikan Z-Index dan Positioning */
+.hero-wrapper {
+    position: relative;
+    overflow: hidden;
+    /* Pastikan z-index tersusun: content di atas, decorations di belakang */
+}
+
+.hero-content {
+    position: relative;
+    z-index: 10;
+    /* Teks dan konten selalu di atas */
+}
+
+.hero-decoration {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 1;
+    /* Shape/wave di belakang */
+    pointer-events: none;
+    /* Agar dekorasi tidak mengganggu interaksi dengan elemen di atas */
+}
+
+/* 2. SVG/WAVE DECORATION - Atur ukuran responsif */
+.wave-svg,
+.shape-decoration {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    /* Hapus gap bawah (default untuk inline elements) */
+}
+
+/* 3. BACKGROUND GRADIENTS - Tanpa transform/scale berlebihan */
+.gradient-bg-safe {
+    background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+    /* Gunakan background-attachment untuk paralax effect yang stabil */
+    background-attachment: fixed;
+    background-size: 100% 100%;
+    /* Tidak ada transform yang membuat element membesar */
+}
+
+/* 4. DECORATIVE SHAPES - Posisi Aman */
+.shape-circle,
+.shape-square,
+.shape-blob {
+    position: absolute;
+    /* Tentukan parent sebagai relative */
+    pointer-events: none;
+    /* Tidak bisa diklik */
+}
+
+/* Khusus untuk circles/blobs yang di posisi relatif */
+.shape-circle {
+    border-radius: 50%;
+    opacity: 0.1;
+    /* Transparansi agar tidak menutupi teks di belakangnya */
+}
+
+/* 5. LAYERING SYSTEM - Z-index tertib */
+.z-decoration {
+    z-index: 1;
+}
+
+.z-content {
+    z-index: 10;
+}
+
+.z-overlay {
+    z-index: 20;
+}
+
+.z-modal {
+    z-index: 50;
+}
+
+/* 6. OVERFLOW MANAGEMENT */
+.safe-container {
+    overflow: hidden;
+    /* Potong decorations yang keluar dari area */
+    position: relative;
+}
+
+.content-safe {
+    position: relative;
+    z-index: 2;
+    padding: 2rem;
+    /* Beri padding agar teks tidak terlalu dekat dengan tepi */
+}
+
+/* 7. RESPONSIVE ADJUSTMENTS */
+@media (max-width: 768px) {
+    .shape-decoration {
+        transform: none;
+        /* Jangan scale pada mobile */
+        opacity: 0.05;
+        /* Kurangi opacity agar tidak menutupi */
+    }
+    
+    .hero-content {
+        padding: 1rem;
+        /* Padding lebih besar di mobile untuk jarak dari dekorasi */
+    }
+}
+
+/* 8. SPECIAL FIX - Untuk Wave Pattern */
+.wave-pattern {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: auto;
+    z-index: 1;
+    transform: translateZ(0);
+    /* GPU acceleration tanpa distorsi */
+}
+
+.wave-content {
+    position: relative;
+    z-index: 10;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* 9. SECTION DIVIDER - Wave dengan Z-Index Benar */
+.section-divider {
+    position: relative;
+    height: 80px;
+    background: white;
+    z-index: 5;
+    overflow: hidden;
+}
+
+.divider-wave {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+}
+
+.divider-content {
+    position: relative;
+    z-index: 2;
+}
+
+/* 10. ALTERNATIVE: CSS Gradient Wave (tanpa SVG) */
+.wave-gradient {
+    background: 
+        linear-gradient(135deg, transparent 48%, #2563eb 49%, #2563eb 51%, transparent 52%),
+        linear-gradient(45deg, transparent 48%, #1d4ed8 49%, #1d4ed8 51%, transparent 52%);
+    background-size: 60px 60px;
+    background-position: 0 0, 30px 30px;
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    pointer-events: none;
+}
+
+/* 11. SAFE PADDING UNTUK CONTENT */
+.hero-safe {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4rem 2rem;
+    background: white;
+}
+
+.hero-safe::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, rgba(37, 99, 235, 0.05) 0%, rgba(29, 78, 216, 0.05) 100%);
+    z-index: 1;
+    pointer-events: none;
+}
+
+.hero-safe > * {
+    position: relative;
+    z-index: 10;
+}
+
+/* 12. CLEANUP - Hapus transform berlebihan */
+.no-transform-scale {
+    transform: none !important;
+    /* Override semua transform yang mungkin membesar */
+}
+
+.clean-position {
+    position: static;
+    /* Gunakan normal flow jika tidak perlu absolute */
+}
+
+/* 13. FEATURE CARDS - Agar tidak tertutup */
+.feature-grid {
+    position: relative;
+    z-index: 10;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    padding: 4rem 2rem;
+}
+
+.feature-card {
+    position: relative;
+    z-index: 1;
+    background: white;
+    padding: 2rem;
+    border-radius: 1rem;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+}
+
+.feature-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 25px rgba(37, 99, 235, 0.1);
+}
