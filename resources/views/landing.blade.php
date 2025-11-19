@@ -157,12 +157,33 @@ Last Update: Nov 2025
             text-decoration: none;
             color: var(--text-dark);
             font-weight: 500;
-            font-size: 14px;
+            font-size: 15px;
             transition: color 0.3s ease;
+            padding: 8px 4px;
         }
         
         nav a:hover {
             color: var(--primary-blue);
+        }
+        
+        /* Navbar spacing */
+        nav .flex {
+            gap: 32px;
+        }
+        
+        /* Logo section */
+        nav .flex > div:first-child {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            min-width: fit-content;
+        }
+        
+        /* Nav links section */
+        nav .flex > div:last-child {
+            display: flex;
+            align-items: center;
+            gap: 28px;
         }
         
         /* ===== HERO SECTION ===== */
@@ -535,30 +556,30 @@ Last Update: Nov 2025
     <!-- Fitur: Logo, branding, menu links, auth buttons -->
     <nav class="fixed top-0 w-full bg-white shadow-md z-50">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex justify-between items-center h-16">
-                <!-- Logo & Branding -->
-                <div class="flex items-center space-x-3">
-                    <div class="w-10 h-10 gradient-bg rounded-lg flex items-center justify-center">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo & Branding Section -->
+                <div class="flex items-center">
+                    <div class="w-11 h-11 gradient-bg rounded-lg flex items-center justify-center flex-shrink-0">
                         <span class="text-white font-bold text-lg">SI</span>
                     </div>
-                    <div>
-                        <h1 class="text-lg font-bold text-gray-900">SiData</h1>
-                        <p class="text-xs text-gray-500">SMK Wikrama</p>
+                    <div class="ml-3">
+                        <h1 class="text-lg font-bold text-gray-900 leading-tight">SiData</h1>
+                        <p class="text-xs text-gray-500 leading-tight">SMK Wikrama</p>
                     </div>
                 </div>
 
-                <!-- Navigation Links & Auth Buttons -->
-                <div class="flex items-center space-x-6">
-                    <a href="#hero" class="text-gray-700 hover:text-blue-700 transition">Beranda</a>
-                    <a href="#features" class="text-gray-700 hover:text-blue-700 transition">Fitur</a>
-                    <a href="#about" class="text-gray-700 hover:text-blue-700 transition">Tentang</a>
-                    <a href="#contact" class="text-gray-700 hover:text-blue-700 transition">Kontak</a>
+                <!-- Navigation Links & Auth Buttons Section -->
+                <div class="flex items-center">
+                    <a href="#hero" class="text-gray-700 hover:text-blue-700 transition font-medium">Beranda</a>
+                    <a href="#features" class="text-gray-700 hover:text-blue-700 transition font-medium">Fitur</a>
+                    <a href="#about" class="text-gray-700 hover:text-blue-700 transition font-medium">Tentang</a>
+                    <a href="#contact" class="text-gray-700 hover:text-blue-700 transition font-medium">Kontak</a>
                     @auth
-                        <a href="{{ route('dashboard') }}" class="btn-primary">
+                        <a href="{{ route('dashboard') }}" class="btn-primary" style="padding: 8px 20px; font-size: 14px;">
                             Dashboard
                         </a>
                     @else
-                        <a href="{{ route('login') }}" class="btn-primary">
+                        <a href="{{ route('login') }}" class="btn-primary" style="padding: 8px 20px; font-size: 14px;">
                             Sign In
                         </a>
                     @endauth
