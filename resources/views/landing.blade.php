@@ -369,14 +369,17 @@ Last Update: Nov 2025
             text-align: center;
         }
 
-        /* Card background for About content to make text and bg centered */
-        .about-card {
-            background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
-            max-width: 920px;
-            margin: 0 auto;
-            padding: 28px 36px;
-            border-radius: 14px;
-            box-shadow: 0 10px 30px rgba(16,24,40,0.06);
+        /* Section spacing between major sections */
+        .landing-section {
+            padding-top: 6rem;
+            padding-bottom: 6rem;
+        }
+
+        @media (max-width: 640px) {
+            .landing-section {
+                padding-top: 3rem;
+                padding-bottom: 3rem;
+            }
         }
         
         .stats {
@@ -675,7 +678,7 @@ Last Update: Nov 2025
     <!-- Deskripsi: Hero section dengan background gradient dan text besar -->
     <!-- Fitur: Decorations di belakang, text di depan, call-to-action button -->
     <!-- Z-index: decoration z-0, content z-10 -->
-    <section id="hero" class="hero-section relative overflow-hidden">
+    <section id="hero" class="hero-section landing-section relative overflow-hidden">
         
         <!-- DECORATIONS (Z-0 / BELAKANG) -->
         <!-- Deskripsi: Background decorative circles, opacity rendah agar tidak mengganggu teks -->
@@ -741,7 +744,7 @@ Last Update: Nov 2025
     <!-- Deskripsi: Menampilkan fitur-fitur utama dalam card -->
     <!-- Fitur: 3 feature cards dengan icon dan deskripsi -->
     <!-- Z-index: decoration z-0, cards z-10 -->
-    <section id="features" class="relative overflow-hidden py-24 px-4 sm:px-6 lg:px-8" style="background: linear-gradient(180deg, #ffffff 0%, #f0f9ff 50%, #e0f4ff 100%);">
+    <section id="features" class="relative overflow-hidden py-24 px-4 sm:px-6 lg:px-8 landing-section" style="background: linear-gradient(180deg, #ffffff 0%, #f0f9ff 50%, #e0f4ff 100%);">
         
         <!-- DECORATIONS (Z-0 / BELAKANG) -->
         <!-- Deskripsi: Background decorative elements -->
@@ -802,7 +805,7 @@ Last Update: Nov 2025
     <!-- Deskripsi: Tentang SiData, visi & misi -->
     <!-- Fitur: Informasi perusahaan dengan statistics -->
     <!-- Z-index: decoration z-0, content z-10 -->
-    <section id="about" class="about-section relative overflow-hidden py-24 px-4 sm:px-6 lg:px-8" style="background: linear-gradient(180deg, #ffffff 0%, #f8fafc 50%, #f0f4f8 100%);">
+    <section id="about" class="about-section relative overflow-hidden py-24 px-4 sm:px-6 lg:px-8 landing-section" style="background: linear-gradient(180deg, #ffffff 0%, #f8fafc 50%, #f0f4f8 100%);">
         
         <!-- DECORATIONS (Z-0 / BELAKANG) -->
         <!-- Deskripsi: Decorative gradient blob, opacity rendah -->
@@ -822,27 +825,25 @@ Last Update: Nov 2025
             <div class="about-grid">
                 <!-- Left: Text Content -->
                 <div class="about-content">
-                    <div class="about-card">
-                        <p>
-                            Selamat datang di <strong>SIDATA</strong>, Sistem Informasi Data untuk SMK Wikrama Bogor. Website ini dirancang sebagai wadah komprehensif untuk mengelola data peserta didik, guru, dan staf di SMK Wikrama.
-                        </p>
-                        <p>
-                            Dengan tujuan utama memfasilitasi kelola data yang optimal, SIDATA menyediakan solusi yang menjembatani kebutuhan seluruh komunitas pendidikan di SMK Wikrama Bogor.
-                        </p>
+                    <p>
+                        Selamat datang di <strong>SIDATA</strong>, Sistem Informasi Data untuk SMK Wikrama Bogor. Website ini dirancang sebagai wadah komprehensif untuk mengelola data peserta didik, guru, dan staf di SMK Wikrama.
+                    </p>
+                    <p>
+                        Dengan tujuan utama memfasilitasi kelola data yang optimal, SIDATA menyediakan solusi yang menjembatani kebutuhan seluruh komunitas pendidikan di SMK Wikrama Bogor.
+                    </p>
 
-                        <div class="stats">
-                            <div class="stat-item">
-                                <h3>100+</h3>
-                                <p>Pengguna Aktif</p>
-                            </div>
-                            <div class="stat-item">
-                                <h3>1K+</h3>
-                                <p>Data Tersimpan</p>
-                            </div>
-                            <div class="stat-item">
-                                <h3>99%</h3>
-                                <p>Uptime</p>
-                            </div>
+                    <div class="stats">
+                        <div class="stat-item">
+                            <h3>100+</h3>
+                            <p>Pengguna Aktif</p>
+                        </div>
+                        <div class="stat-item">
+                            <h3>1K+</h3>
+                            <p>Data Tersimpan</p>
+                        </div>
+                        <div class="stat-item">
+                            <h3>99%</h3>
+                            <p>Uptime</p>
                         </div>
                     </div>
                 </div>
@@ -856,6 +857,44 @@ Last Update: Nov 2025
                     </svg>
                 </div>
             </div>
+
+            <!-- About Features Cards Grid (sesuai website asli) -->
+            <div class="features-grid" style="margin-top: 60px;">
+                <!-- Card 1: Pengisian Data -->
+                <div class="feature-card p-8 rounded-lg">
+                    <div class="feature-icon">
+                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M17.414 2.586a2 2 0 00-2.828 0L7 10.172V13h2.828l7.586-7.586a2 2 0 000-2.828z"/>
+                            <path fill-rule="evenodd" d="M2 6a2 2 0 012-2h4a1 1 0 010 2H4v10h10v-4a1 1 0 112 0v4a2 2 0 01-2 2H4a2 2 0 01-2-2V6z" clip-rule="evenodd"/>
+                        </svg>
+                    </div>
+                    <h3>Pengisian Data</h3>
+                    <p>Melalui SIDATA, proses pengisian data menjadi lebih efisien dan mudah</p>
+                </div>
+
+                <!-- Card 2: Kelola Data -->
+                <div class="feature-card p-8 rounded-lg">
+                    <div class="feature-icon">
+                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M3 4a1 1 0 011-1h12a1 1 0 011 1v2a1 1 0 11-2 0V5H5v12h6a1 1 0 110 2H4a1 1 0 01-1-1V4z"/>
+                            <path d="M14.707 7.293a1 1 0 010 1.414l-4 4a1 1 0 01-1.414-1.414l4-4a1 1 0 011.414 0z"/>
+                        </svg>
+                    </div>
+                    <h3>Kelola Data</h3>
+                    <p>Dengan tujuan utama memfasilitasi kelola data yang optimal</p>
+                </div>
+
+                <!-- Card 3: Solusi -->
+                <div class="feature-card p-8 rounded-lg">
+                    <div class="feature-icon">
+                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M12.316 3.051a1 1 0 01.633 1.265l-4 12a1 1 0 11-1.898-.632l4-12a1 1 0 011.265-.633zM5.707 6.293a1 1 0 010 1.414L3.414 10l2.293 2.293a1 1 0 11-1.414 1.414l-3-3a1 1 0 010-1.414l3-3a1 1 0 011.414 0zm8.586 0a1 1 0 011.414 0l3 3a1 1 0 010 1.414l-3 3a1 1 0 11-1.414-1.414L16.586 10l-2.293-2.293a1 1 0 010-1.414z" clip-rule="evenodd"/>
+                        </svg>
+                    </div>
+                    <h3>Solusi</h3>
+                    <p>Menjadi solusi yang menjembatani kebutuhan seluruh komunitas pendidikan di SMK Wikrama Bogor</p>
+                </div>
+            </div>
         </div>
     </section>
 
@@ -863,7 +902,7 @@ Last Update: Nov 2025
     <!-- Deskripsi: Hubungi kami section dengan contact info -->
     <!-- Fitur: Contact cards dan CTA button -->
     <!-- Z-index: decoration z-0, content z-10 -->
-    <section id="contact" class="contact-section relative overflow-hidden py-24 px-4 sm:px-6 lg:px-8" style="background: linear-gradient(135deg, #f5f7fa 0%, #eef2f7 50%, #ffffff 100%);">
+    <section id="contact" class="contact-section relative overflow-hidden py-24 px-4 sm:px-6 lg:px-8 landing-section" style="background: linear-gradient(135deg, #f5f7fa 0%, #eef2f7 50%, #ffffff 100%);">
         
         <!-- DECORATIONS (Z-0 / BELAKANG) -->
         <!-- Deskripsi: SVG wave pattern di background, opacity sangat rendah -->
@@ -881,43 +920,7 @@ Last Update: Nov 2025
                 Hubungi kami untuk informasi lebih lanjut atau bantuan
             </p>
 
-            <!-- Contact Cards Grid -->
-            <div class="contact-grid">
-                
-                <!-- Card 1: Email -->
-                <div class="contact-card">
-                    <div class="contact-icon">
-                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20">
-                            <path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z"/>
-                            <path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z"/>
-                        </svg>
-                    </div>
-                    <h3>Email</h3>
-                    <p>prohumasi@smkwikrama.sch.id</p>
-                </div>
-
-                <!-- Card 2: Phone -->
-                <div class="contact-card">
-                    <div class="contact-icon">
-                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20">
-                            <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.766l.296 1.486a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.762 5.762l1.13-2.257a1 1 0 011.21-.502l1.486.296a1 1 0 01.766.986V17a1 1 0 01-1 1h-2.06C7.93 17.87 1.13 11.07.87 3.06V3z"/>
-                        </svg>
-                    </div>
-                    <h3>Telepon</h3>
-                    <p>082221718035</p>
-                </div>
-
-                <!-- Card 3: Address -->
-                <div class="contact-card">
-                    <div class="contact-icon">
-                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20">
-                            <path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd"/>
-                        </svg>
-                    </div>
-                    <h3>Lokasi</h3>
-                    <p>Jl. Raya Wangun Kelurahan Sindangsari 16720</p>
-                </div>
-            </div>
+            <!-- Contact Cards Grid removed as requested -->
 
             <!-- CTA Section -->
             <div class="cta-section">
