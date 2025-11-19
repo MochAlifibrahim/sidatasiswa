@@ -9,7 +9,7 @@ class MajorController extends Controller
 {
     public function index()
     {
-        $majors = Major::latest()->paginate(10);
+        $majors = Major::latest()->paginate(22);
         return view('majors.index', compact('majors'));
     }
 

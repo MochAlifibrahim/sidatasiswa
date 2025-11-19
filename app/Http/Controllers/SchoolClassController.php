@@ -10,8 +10,17 @@ class SchoolClassController extends Controller
 {
     public function index()
     {
-        $classes = SchoolClass::with('major')->orderBy('name')->paginate(15);
-        return view('classes.index', compact('classes'));
+        $query = SchoolClass::with('major')->orderBy('name');
+
+        if (request()->filled('major_id')) {
+            $query->where('major_id', request('major_id'));
+        }
+
+        $classes = $query->paginate(22)->withQueryString();
+
+        $majors = Major::orderBy('name')->get();
+
+        return view('classes.index', compact('classes', 'majors'));
     }
 
     public function create()

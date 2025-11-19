@@ -11,8 +11,26 @@ class StudentController extends Controller
 {
     public function index()
     {
-        $students = Student::with('class.major')->latest()->paginate(15);
-        return view('students.index', compact('students'));
+        $query = Student::with('class.major')->latest();
+
+        // Filters
+        if (request()->filled('major_id')) {
+            $majorId = request('major_id');
+            $query->whereHas('class', function ($q) use ($majorId) {
+                $q->where('major_id', $majorId);
+            });
+        }
+
+        if (request()->filled('class_id')) {
+            $query->where('class_id', request('class_id'));
+        }
+
+        $students = $query->paginate(22)->withQueryString();
+
+        $classes = SchoolClass::with('major')->orderBy('name')->get();
+        $majors = \App\Models\Major::orderBy('name')->get();
+
+        return view('students.index', compact('students', 'classes', 'majors'));
     }
 
     public function create()

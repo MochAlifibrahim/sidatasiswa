@@ -9,7 +9,7 @@ class TeacherController extends Controller
 {
     public function index()
     {
-        $teachers = Teacher::orderBy('name')->paginate(15);
+        $teachers = Teacher::orderBy('name')->paginate(22);
         return view('teachers.index', compact('teachers'));
     }
 
