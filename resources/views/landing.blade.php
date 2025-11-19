@@ -363,6 +363,11 @@ Last Update: Nov 2025
             line-height: 1.8;
             margin-bottom: 20px;
         }
+
+        /* Center description text in About section */
+        .about-content {
+            text-align: center;
+        }
         
         .stats {
             display: grid;
