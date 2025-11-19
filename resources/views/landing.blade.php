@@ -874,29 +874,46 @@ Last Update: Nov 2025
         </div>
 
         <!-- CONTENT (Z-10 / DEPAN) -->
-        <!-- Deskripsi: Contact heading, info cards, CTA -->
-        <div class="max-w-7xl mx-auto relative z-10">
+        <!-- Deskripsi: Contact heading dan 3 contact info cards -->
+        <div class="max-w-3xl mx-auto relative z-10">
             <!-- Section Header -->
-            <h2 class="section-title">Kontak</h2>
-            <p class="section-subtitle">
-                Hubungi kami untuk informasi lebih lanjut atau bantuan
-            </p>
+            <h2 class="section-title mb-16">Kontak</h2>
 
-            <!-- Contact Cards Grid removed as requested -->
+            <!-- Contact Cards Grid -->
+            <div class="contact-grid">
+                <!-- Card 1: Email -->
+                <div class="contact-card">
+                    <div class="contact-icon">
+                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z"/>
+                            <path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z"/>
+                        </svg>
+                    </div>
+                    <h3>Email</h3>
+                    <p>prohumasi@smkwikrama.sch.id</p>
+                </div>
 
-            <!-- CTA Section -->
-            <div class="cta-section">
-                <h3>Siap Memulai?</h3>
-                <p>Bergabunglah dengan SiData untuk manajemen data yang lebih baik dan efisien</p>
-                @guest
-                    <a href="{{ route('register') }}" class="btn-primary">
-                        Daftar Sekarang
-                    </a>
-                @else
-                    <a href="{{ route('dashboard') }}" class="btn-primary">
-                        Ke Dashboard
-                    </a>
-                @endguest
+                <!-- Card 2: Lokasi -->
+                <div class="contact-card">
+                    <div class="contact-icon">
+                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd"/>
+                        </svg>
+                    </div>
+                    <h3>Lokasi</h3>
+                    <p>Jl. Raya Wangun Kelurahan Sindangsari 16720</p>
+                </div>
+
+                <!-- Card 3: No. Telp -->
+                <div class="contact-card">
+                    <div class="contact-icon">
+                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.766l.296 1.486a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.762 5.762l1.13-2.257a1 1 0 011.21-.502l1.486.296a1 1 0 01.766.986V17a1 1 0 01-1 1h-2.06C7.93 17.87 1.13 11.07.87 3.06V3z"/>
+                        </svg>
+                    </div>
+                    <h3>No. Telp</h3>
+                    <p>082221718035</p>
+                </div>
             </div>
         </div>
     </section>
