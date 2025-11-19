@@ -159,9 +159,23 @@ Last Update: Nov 2025
         
         /* ===== HERO SECTION ===== */
         .hero-section {
-            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 50%, #ffffff 100%);
             padding-top: 120px;
             padding-bottom: 60px;
+            position: relative;
+        }
+        
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(30, 64, 175, 0.05) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(30, 144, 255, 0.05) 0%, transparent 50%);
+            pointer-events: none;
         }
         
         .hero-title {
@@ -235,7 +249,20 @@ Last Update: Nov 2025
         
         /* ===== ABOUT SECTION ===== */
         .about-section {
-            background: white;
+            background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+            position: relative;
+        }
+        
+        .about-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(30, 64, 175, 0.08) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
         }
         
         .about-grid {
@@ -289,7 +316,32 @@ Last Update: Nov 2025
         
         /* ===== CONTACT SECTION ===== */
         .contact-section {
-            background: var(--light-gray);
+            background: linear-gradient(135deg, #f0f4f8 0%, #e9ecef 50%, #ffffff 100%);
+            position: relative;
+        }
+        
+        .contact-section::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(30, 144, 255, 0.05) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+        
+        .contact-section::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            right: 0;
+            width: 350px;
+            height: 350px;
+            background: radial-gradient(circle, rgba(59, 130, 246, 0.05) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
         }
         
         .contact-grid {
@@ -561,7 +613,7 @@ Last Update: Nov 2025
     <!-- Deskripsi: Menampilkan fitur-fitur utama dalam card -->
     <!-- Fitur: 3 feature cards dengan icon dan deskripsi -->
     <!-- Z-index: decoration z-0, cards z-10 -->
-    <section id="features" class="relative overflow-hidden py-20 px-4 sm:px-6 lg:px-8 bg-white">
+    <section id="features" class="relative overflow-hidden py-20 px-4 sm:px-6 lg:px-8" style="background: linear-gradient(180deg, #ffffff 0%, #f0f9ff 50%, #e0f4ff 100%);">
         
         <!-- DECORATIONS (Z-0 / BELAKANG) -->
         <!-- Deskripsi: Background waves pattern, opacity sangat rendah agar tidak menutupi text -->
