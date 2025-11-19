@@ -807,59 +807,21 @@ Last Update: Nov 2025
     <!-- Z-index: decoration z-0, content z-10 -->
     <section id="about" class="about-section relative overflow-hidden py-24 px-4 sm:px-6 lg:px-8 landing-section" style="background: linear-gradient(180deg, #ffffff 0%, #f8fafc 50%, #f0f4f8 100%);">
         
-        <!-- DECORATIONS (Z-0 / BELAKANG) -->
-        <!-- Deskripsi: Decorative gradient blob, opacity rendah -->
-        <div class="absolute inset-0 z-0 opacity-20 pointer-events-none">
-            <div style="position: absolute; top: 100px; right: -100px; width: 400px; height: 400px; background: radial-gradient(circle, rgba(30, 144, 255, 0.2) 0%, transparent 70%); border-radius: 50%;"></div>
-            <div style="position: absolute; bottom: 50px; left: -50px; width: 300px; height: 300px; background: radial-gradient(circle, rgba(30, 64, 175, 0.15) 0%, transparent 70%); border-radius: 50%;"></div>
-        </div>
-
         <!-- CONTENT (Z-10 / DEPAN) -->
-        <!-- Deskripsi: About text, visi misi, statistics -->
-        <!-- Spotlight overlay (senter) - aria-hidden untuk dekorasi -->
-        <div class="about-spotlight" aria-hidden="true"></div>
-
-        <div class="max-w-7xl mx-auto relative z-10">
-            <h2 class="section-title mb-16">Tentang Kami</h2>
+        <!-- Deskripsi: Simplified About section dengan deskripsi dan 3 feature cards -->
+        <div class="max-w-3xl mx-auto relative z-10">
+            <!-- Section Heading -->
+            <h2 class="section-title mb-12">Tentang Kami</h2>
             
-            <div class="about-grid">
-                <!-- Left: Text Content -->
-                <div class="about-content">
-                    <p>
-                        Selamat datang di <strong>SIDATA</strong>, Sistem Informasi Data untuk SMK Wikrama Bogor. Website ini dirancang sebagai wadah komprehensif untuk mengelola data peserta didik, guru, dan staf di SMK Wikrama.
-                    </p>
-                    <p>
-                        Dengan tujuan utama memfasilitasi kelola data yang optimal, SIDATA menyediakan solusi yang menjembatani kebutuhan seluruh komunitas pendidikan di SMK Wikrama Bogor.
-                    </p>
-
-                    <div class="stats">
-                        <div class="stat-item">
-                            <h3>100+</h3>
-                            <p>Pengguna Aktif</p>
-                        </div>
-                        <div class="stat-item">
-                            <h3>1K+</h3>
-                            <p>Data Tersimpan</p>
-                        </div>
-                        <div class="stat-item">
-                            <h3>99%</h3>
-                            <p>Uptime</p>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Right: Icon/Illustration -->
-                <div class="about-image">
-                    <svg class="w-full h-auto" style="max-width: 300px;" viewBox="0 0 200 200" fill="none">
-                        <rect x="20" y="20" width="160" height="160" rx="20" class="stroke-blue-700" stroke-width="2"/>
-                        <circle cx="100" cy="60" r="20" class="fill-blue-700"/>
-                        <path d="M 70 100 L 130 100 M 70 130 L 130 130" class="stroke-blue-700" stroke-width="2" stroke-linecap="round"/>
-                    </svg>
-                </div>
+            <!-- Main Description -->
+            <div class="about-content mb-16">
+                <p>
+                    Selamat datang di <strong>SIDATA</strong>, Sistem Informasi Data untuk SMK Wikrama Bogor. Website ini dirancang sebagai wadah komprehensif untuk mengelola data peserta didik, guru, dan staf di SMK Wikrama.
+                </p>
             </div>
 
-            <!-- About Features Cards Grid (sesuai website asli) -->
-            <div class="features-grid" style="margin-top: 60px;">
+            <!-- About Features Cards Grid (Simplified Layout) -->
+            <div class="features-grid">
                 <!-- Card 1: Pengisian Data -->
                 <div class="feature-card p-8 rounded-lg">
                     <div class="feature-icon">
