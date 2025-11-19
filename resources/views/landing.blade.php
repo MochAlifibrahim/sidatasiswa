@@ -392,6 +392,22 @@ Last Update: Nov 2025
             color: var(--text-light);
             font-weight: 500;
         }
+
+        /* Spotlight (senter) overlay untuk About section */
+        .about-spotlight {
+            position: absolute;
+            left: 50%;
+            top: 40%;
+            transform: translate(-50%, -50%);
+            width: 460px;
+            height: 460px;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 15; /* di atas dekorasi, di bawah/di atas konten sesuai kebutuhan */
+            background: radial-gradient(circle at 35% 35%, rgba(255,255,255,0.95) 0%, rgba(255,255,255,0.6) 20%, rgba(255,255,255,0.12) 45%, transparent 70%);
+            mix-blend-mode: screen;
+            opacity: 0.9;
+        }
         
         .about-image {
             background: linear-gradient(135deg, var(--light-blue) 0%, #dbeafe 100%);
@@ -782,6 +798,9 @@ Last Update: Nov 2025
 
         <!-- CONTENT (Z-10 / DEPAN) -->
         <!-- Deskripsi: About text, visi misi, statistics -->
+        <!-- Spotlight overlay (senter) - aria-hidden untuk dekorasi -->
+        <div class="about-spotlight" aria-hidden="true"></div>
+
         <div class="max-w-7xl mx-auto relative z-10">
             <h2 class="section-title mb-16">Tentang Kami</h2>
             
