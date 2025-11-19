@@ -61,31 +61,53 @@ Last Update: Nov 2025
         }
         
         /* Feature card dengan hover effect */
+        .feature-icon {
+            width: 56px;
+            height: 56px;
+            background: linear-gradient(135deg, var(--light-blue) 0%, #dbeafe 100%);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px; /* center horizontally */
+            color: var(--primary-blue);
+            font-weight: bold;
+        }
+
+        /* Feature card styles (restored) */
         .feature-card {
             transition: all 0.3s ease;
             border: none;
             background: white;
             box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
             border-radius: 12px;
+            text-align: center;
+            display: block;
         }
-        
+
         .feature-card:hover {
             box-shadow: 0 12px 32px rgba(30, 64, 175, 0.12);
             transform: translateY(-6px);
             border-top: 4px solid var(--primary-blue);
         }
-        
+
+        .feature-card .feature-icon {
+            margin: 0 auto 20px; /* center icon horizontally and keep spacing */
+        }
+
         .feature-card h3 {
             color: var(--text-dark);
             font-weight: 700;
             margin-bottom: 12px;
             font-size: 18px;
+            text-align: center;
         }
-        
+
         .feature-card p {
             color: var(--text-light);
             font-size: 14px;
             line-height: 1.6;
+            text-align: center;
         }
         
         /* ===== BUTTON STYLES ===== */
@@ -351,6 +373,10 @@ Last Update: Nov 2025
             border-top: 2px solid var(--border-gray);
         }
         
+        .stat-item {
+            text-align: center; /* center statistik */
+        }
+
         .stat-item h3 {
             font-size: 32px;
             font-weight: 700;
@@ -360,7 +386,7 @@ Last Update: Nov 2025
             background-clip: text;
             margin-bottom: 12px;
         }
-        
+
         .stat-item p {
             font-size: 14px;
             color: var(--text-light);
