@@ -19,6 +19,8 @@ Last Update: Nov 2025
     @else
         <link href="https://cdn.tailwindcss.com" rel="stylesheet">
     @endif
+    <!-- AOS Library for Scroll Animations -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
     <style>
         /* ===== CUSTOM STYLES ===== */
         * {
@@ -678,7 +680,7 @@ Last Update: Nov 2025
     <!-- Deskripsi: Hero section dengan background gradient dan text besar -->
     <!-- Fitur: Decorations di belakang, text di depan, call-to-action button -->
     <!-- Z-index: decoration z-0, content z-10 -->
-    <section id="hero" class="hero-section landing-section relative overflow-hidden">
+    <section id="hero" class="hero-section landing-section relative overflow-hidden" data-aos="fade-up">
         
         <!-- DECORATIONS (Z-0 / BELAKANG) -->
         <!-- Deskripsi: Background decorative circles, opacity rendah agar tidak mengganggu teks -->
@@ -744,7 +746,7 @@ Last Update: Nov 2025
     <!-- Deskripsi: Menampilkan fitur-fitur utama dalam card -->
     <!-- Fitur: 3 feature cards dengan icon dan deskripsi -->
     <!-- Z-index: decoration z-0, cards z-10 -->
-    <section id="features" class="relative overflow-hidden py-24 px-4 sm:px-6 lg:px-8 landing-section" style="background: linear-gradient(180deg, #ffffff 0%, #f0f9ff 50%, #e0f4ff 100%);">
+    <section id="features" class="relative overflow-hidden py-24 px-4 sm:px-6 lg:px-8 landing-section" data-aos="fade-up" style="background: linear-gradient(180deg, #ffffff 0%, #f0f9ff 50%, #e0f4ff 100%);">
         
         <!-- DECORATIONS (Z-0 / BELAKANG) -->
         <!-- Deskripsi: Background decorative elements -->
@@ -766,7 +768,7 @@ Last Update: Nov 2025
             <div class="features-grid">
                 
                 <!-- Card 1: Akses Mudah -->
-                <div class="feature-card p-8 rounded-lg">
+                <div class="feature-card p-8 rounded-lg" data-aos="fade-up" data-aos-delay="0">
                     <div class="feature-icon">
                         <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20">
                             <path d="M11 3a1 1 0 10-2 0v1a1 1 0 102 0V3zM15.657 5.757a1 1 0 00-1.414-1.414l-.707.707a1 1 0 001.414 1.414l.707-.707zM18 10a1 1 0 01-1 1h-1a1 1 0 110-2h1a1 1 0 011 1zM15.657 14.243a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414l.707.707zM11 17a1 1 0 102 0v-1a1 1 0 10-2 0v1zM5.757 15.657a1 1 0 00-1.414-1.414l-.707.707a1 1 0 001.414 1.414l.707-.707zM3 10a1 1 0 01-1-1V8a1 1 0 012 0v1a1 1 0 01-1 1zM5.757 5.757a1 1 0 00-1.414 1.414l.707.707a1 1 0 001.414-1.414l-.707-.707z"/>
@@ -777,7 +779,7 @@ Last Update: Nov 2025
                 </div>
 
                 <!-- Card 2: Kolaborasi -->
-                <div class="feature-card p-8 rounded-lg">
+                <div class="feature-card p-8 rounded-lg" data-aos="fade-up" data-aos-delay="100">
                     <div class="feature-icon">
                         <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20">
                             <path d="M13 6a3 3 0 11-6 0 3 3 0 016 0zM18 8a2 2 0 11-4 0 2 2 0 014 0zM14 15a4 4 0 00-8 0v4h8v-4zM6 8a2 2 0 11-4 0 2 2 0 014 0zM16 18v-3a5.972 5.972 0 00-.75-2.906A3.005 3.005 0 0119 15v3h-3zM4.75 12.094A5.973 5.973 0 004 15v3H1v-3a3 3 0 013.75-2.906z"/>
@@ -788,7 +790,7 @@ Last Update: Nov 2025
                 </div>
 
                 <!-- Card 3: Efisien -->
-                <div class="feature-card p-8 rounded-lg">
+                <div class="feature-card p-8 rounded-lg" data-aos="fade-up" data-aos-delay="200">
                     <div class="feature-icon">
                         <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20">
                             <path fill-rule="evenodd" d="M4 4a2 2 0 00-2 2v4a2 2 0 002 2V6h10a2 2 0 00-2-2H4zm2 6a2 2 0 012-2h8a2 2 0 012 2v4a2 2 0 01-2 2H8a2 2 0 01-2-2v-4zm6 4a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd"/>
@@ -805,7 +807,7 @@ Last Update: Nov 2025
     <!-- Deskripsi: Tentang SiData, visi & misi -->
     <!-- Fitur: Informasi perusahaan dengan statistics -->
     <!-- Z-index: decoration z-0, content z-10 -->
-    <section id="about" class="about-section relative overflow-hidden py-24 px-4 sm:px-6 lg:px-8 landing-section" style="background: linear-gradient(180deg, #ffffff 0%, #f8fafc 50%, #f0f4f8 100%);">
+    <section id="about" class="about-section relative overflow-hidden py-24 px-4 sm:px-6 lg:px-8 landing-section" data-aos="fade-up" style="background: linear-gradient(180deg, #ffffff 0%, #f8fafc 50%, #f0f4f8 100%);">
         
         <!-- CONTENT (Z-10 / DEPAN) -->
         <!-- Deskripsi: Simplified About section dengan deskripsi dan 3 feature cards -->
@@ -823,7 +825,7 @@ Last Update: Nov 2025
             <!-- About Features Cards Grid (Simplified Layout) -->
             <div class="features-grid">
                 <!-- Card 1: Pengisian Data -->
-                <div class="feature-card p-8 rounded-lg">
+                <div class="feature-card p-8 rounded-lg" data-aos="fade-up" data-aos-delay="0">
                     <div class="feature-icon">
                         <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20">
                             <path d="M17.414 2.586a2 2 0 00-2.828 0L7 10.172V13h2.828l7.586-7.586a2 2 0 000-2.828z"/>
@@ -835,7 +837,7 @@ Last Update: Nov 2025
                 </div>
 
                 <!-- Card 2: Kelola Data -->
-                <div class="feature-card p-8 rounded-lg">
+                <div class="feature-card p-8 rounded-lg" data-aos="fade-up" data-aos-delay="100">
                     <div class="feature-icon">
                         <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20">
                             <path d="M3 4a1 1 0 011-1h12a1 1 0 011 1v2a1 1 0 11-2 0V5H5v12h6a1 1 0 110 2H4a1 1 0 01-1-1V4z"/>
@@ -847,7 +849,7 @@ Last Update: Nov 2025
                 </div>
 
                 <!-- Card 3: Solusi -->
-                <div class="feature-card p-8 rounded-lg">
+                <div class="feature-card p-8 rounded-lg" data-aos="fade-up" data-aos-delay="200">
                     <div class="feature-icon">
                         <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20">
                             <path fill-rule="evenodd" d="M12.316 3.051a1 1 0 01.633 1.265l-4 12a1 1 0 11-1.898-.632l4-12a1 1 0 011.265-.633zM5.707 6.293a1 1 0 010 1.414L3.414 10l2.293 2.293a1 1 0 11-1.414 1.414l-3-3a1 1 0 010-1.414l3-3a1 1 0 011.414 0zm8.586 0a1 1 0 011.414 0l3 3a1 1 0 010 1.414l-3 3a1 1 0 11-1.414-1.414L16.586 10l-2.293-2.293a1 1 0 010-1.414z" clip-rule="evenodd"/>
@@ -864,7 +866,7 @@ Last Update: Nov 2025
     <!-- Deskripsi: Hubungi kami section dengan contact info -->
     <!-- Fitur: Contact cards dan CTA button -->
     <!-- Z-index: decoration z-0, content z-10 -->
-    <section id="contact" class="contact-section relative overflow-hidden py-24 px-4 sm:px-6 lg:px-8 landing-section" style="background: linear-gradient(135deg, #f5f7fa 0%, #eef2f7 50%, #ffffff 100%);">
+    <section id="contact" class="contact-section relative overflow-hidden py-24 px-4 sm:px-6 lg:px-8 landing-section" data-aos="fade-up" style="background: linear-gradient(135deg, #f5f7fa 0%, #eef2f7 50%, #ffffff 100%);">
         
         <!-- DECORATIONS (Z-0 / BELAKANG) -->
         <!-- Deskripsi: SVG wave pattern di background, opacity sangat rendah -->
@@ -882,7 +884,7 @@ Last Update: Nov 2025
             <!-- Contact Cards Grid -->
             <div class="contact-grid">
                 <!-- Card 1: Email -->
-                <div class="contact-card">
+                <div class="contact-card" data-aos="fade-up" data-aos-delay="0">
                     <div class="contact-icon">
                         <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20">
                             <path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z"/>
@@ -894,7 +896,7 @@ Last Update: Nov 2025
                 </div>
 
                 <!-- Card 2: Lokasi -->
-                <div class="contact-card">
+                <div class="contact-card" data-aos="fade-up" data-aos-delay="100">
                     <div class="contact-icon">
                         <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20">
                             <path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd"/>
@@ -905,7 +907,7 @@ Last Update: Nov 2025
                 </div>
 
                 <!-- Card 3: No. Telp -->
-                <div class="contact-card">
+                <div class="contact-card" data-aos="fade-up" data-aos-delay="200">
                     <div class="contact-icon">
                         <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20">
                             <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.766l.296 1.486a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.762 5.762l1.13-2.257a1 1 0 011.21-.502l1.486.296a1 1 0 01.766.986V17a1 1 0 01-1 1h-2.06C7.93 17.87 1.13 11.07.87 3.06V3z"/>
@@ -969,5 +971,15 @@ Last Update: Nov 2025
         </div>
     </footer>
 
+    <!-- AOS Initialize Script -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({
+            duration: 800,
+            easing: 'ease-in-out',
+            once: true,
+            offset: 100
+        });
+    </script>
 </body>
 </html>
