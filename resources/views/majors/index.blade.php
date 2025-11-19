@@ -12,11 +12,7 @@
         </a>
     </div>
 
-    @if(session('success'))
-        <div class="bg-green-100 border-l-4 border-green-500 text-green-700 p-4 mb-6 rounded">
-            <p class="font-semibold">{{ session('success') }}</p>
-        </div>
-    @endif
+    {{-- flashes shown in layout --}}
 
     <div class="bg-white rounded-lg shadow-lg overflow-hidden">
         <div class="overflow-x-auto">

@@ -103,7 +103,7 @@ class StudentController extends Controller
     // Trash / soft-deletes
     public function trash()
     {
-        $students = Student::onlyTrashed()->with('class.major')->paginate(15);
+        $students = Student::onlyTrashed()->with('class.major')->paginate(22);
         return view('students.trash', compact('students'));
     }
 

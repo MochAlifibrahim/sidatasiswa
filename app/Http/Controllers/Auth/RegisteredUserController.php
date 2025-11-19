@@ -81,6 +81,35 @@ class RegisteredUserController extends Controller
 
         Auth::login($user);
 
+        // decide whether user should complete profile (placeholder or missing)
+        $shouldComplete = false;
+        if (($user->role ?? 'student') === 'teacher') {
+            $teacher = $user->teacher;
+            if (! $teacher) {
+                $shouldComplete = true;
+            } else {
+                $nip = $teacher->nip ?? '';
+                if (str_starts_with($nip, 'TREG-') || empty($teacher->subject)) {
+                    $shouldComplete = true;
+                }
+            }
+        } else {
+            $student = $user->student;
+            if (! $student) {
+                $shouldComplete = true;
+            } else {
+                $nis = $student->nis ?? '';
+                $nisn = $student->nisn ?? '';
+                if (str_starts_with($nis, 'SREG-') || str_starts_with($nisn, 'NREG-')) {
+                    $shouldComplete = true;
+                }
+            }
+        }
+
+        if ($shouldComplete) {
+            return redirect()->route('profile.complete')->with('info', 'Silakan lengkapi profil Anda untuk melanjutkan.');
+        }
+
         return redirect(route('dashboard', absolute: false));
     }
 }

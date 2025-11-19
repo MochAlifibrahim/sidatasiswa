@@ -29,6 +29,9 @@ Route::middleware('auth')->group(function () {
     Route::post('students-restore/{id}', [StudentController::class, 'restore'])->name('students.restore')->middleware('auth');
     Route::delete('students-force-delete/{id}', [StudentController::class, 'forceDelete'])->name('students.forceDelete')->middleware('auth');
     
+    // Complete profile routes (for newly registered users)
+    Route::get('/profile/complete', [ProfileController::class, 'completeForm'])->name('profile.complete');
+    Route::post('/profile/complete', [ProfileController::class, 'complete'])->name('profile.complete.store');
     // Teachers CRUD
     Route::resource('teachers', TeacherController::class)->except(['show'])->middleware('auth');
 

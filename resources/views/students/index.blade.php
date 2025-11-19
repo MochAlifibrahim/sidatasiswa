@@ -7,7 +7,7 @@
             <h1 class="text-3xl font-bold text-gray-800">👥 Daftar Siswa</h1>
             <p class="text-gray-600 mt-1">Kelola semua data siswa di SMK Wikrama</p>
         </div>
-        <div class="flex gap-3">
+        <div class="flex gap-3 items-center">
             <a href="{{ route('students.create') }}" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-6 rounded-lg shadow-md transition">
                 ➕ Tambah Siswa
             </a>
@@ -17,13 +17,29 @@
         </div>
     </div>
 
-    @if(session('success'))
-        <div class="bg-green-100 border-l-4 border-green-500 text-green-700 p-4 mb-6 rounded">
-            <p class="font-semibold">{{ session('success') }}</p>
-        </div>
-    @endif
+    {{-- flashes shown in layout --}}
 
     <div class="bg-white rounded-lg shadow-lg overflow-hidden">
+        <div class="p-4 border-b">
+            <form method="GET" class="flex gap-3 items-center">
+                <select name="major_id" class="border px-3 py-2 rounded">
+                    <option value="">Semua Jurusan</option>
+                    @foreach($majors as $major)
+                        <option value="{{ $major->id }}" {{ request('major_id') == $major->id ? 'selected' : '' }}>{{ $major->name }}</option>
+                    @endforeach
+                </select>
+
+                <select name="class_id" class="border px-3 py-2 rounded">
+                    <option value="">Semua Kelas</option>
+                    @foreach($classes as $class)
+                        <option value="{{ $class->id }}" {{ request('class_id') == $class->id ? 'selected' : '' }}>{{ $class->name }} ({{ optional($class->major)->name }})</option>
+                    @endforeach
+                </select>
+
+                <button type="submit" class="bg-blue-600 text-white px-4 py-2 rounded">Filter</button>
+                <a href="{{ route('students.index') }}" class="text-sm text-gray-600 underline ml-2">Reset</a>
+            </form>
+        </div>
         <div class="overflow-x-auto">
             <table class="w-full">
                 <thead class="bg-gradient-to-r from-yellow-500 to-orange-600 text-white">

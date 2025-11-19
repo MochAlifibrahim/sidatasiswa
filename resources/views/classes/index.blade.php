@@ -5,9 +5,21 @@
             <a href="{{ route('classes.create') }}" class="bg-green-600 text-white px-4 py-2 rounded">Tambah Kelas</a>
         </div>
 
-        @if(session('success'))
-            <div class="mb-4 p-3 bg-green-100 text-green-800 rounded">{{ session('success') }}</div>
-        @endif
+        <div class="mb-4">
+            <form method="GET" class="flex gap-3 items-center">
+                <select name="major_id" class="border px-3 py-2 rounded">
+                    <option value="">Semua Jurusan</option>
+                    @foreach($majors as $major)
+                        <option value="{{ $major->id }}" {{ request('major_id') == $major->id ? 'selected' : '' }}>{{ $major->name }}</option>
+                    @endforeach
+                </select>
+
+                <button type="submit" class="bg-green-600 text-white px-4 py-2 rounded">Filter</button>
+                <a href="{{ route('classes.index') }}" class="text-sm text-gray-600 underline ml-2">Reset</a>
+            </form>
+        </div>
+
+        {{-- flashes shown in layout --}}
 
         <div class="bg-white rounded shadow overflow-hidden">
             <table class="min-w-full divide-y divide-gray-200">
