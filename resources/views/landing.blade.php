@@ -66,17 +66,20 @@ Last Update: Nov 2025
             border: none;
             background: white;
             box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+            border-radius: 12px;
         }
         
         .feature-card:hover {
-            box-shadow: 0 10px 25px rgba(30, 64, 175, 0.15);
-            transform: translateY(-4px);
+            box-shadow: 0 12px 32px rgba(30, 64, 175, 0.12);
+            transform: translateY(-6px);
+            border-top: 4px solid var(--primary-blue);
         }
         
         .feature-card h3 {
             color: var(--text-dark);
-            font-weight: 600;
+            font-weight: 700;
             margin-bottom: 12px;
+            font-size: 18px;
         }
         
         .feature-card p {
@@ -123,20 +126,25 @@ Last Update: Nov 2025
         
         /* ===== SECTION STYLING ===== */
         .section-title {
-            font-size: 32px;
+            font-size: 36px;
             font-weight: 700;
             color: var(--text-dark);
-            margin-bottom: 16px;
+            margin-bottom: 12px;
             text-align: center;
+            background: linear-gradient(135deg, var(--primary-blue) 0%, var(--primary-dark) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
         }
         
         .section-subtitle {
-            font-size: 16px;
+            font-size: 15px;
             color: var(--text-light);
             text-align: center;
-            max-width: 600px;
-            margin: 0 auto 40px;
+            max-width: 700px;
+            margin: 0 auto 48px;
             line-height: 1.8;
+            font-weight: 400;
         }
         
         /* ===== NAVBAR STYLING ===== */
@@ -236,15 +244,16 @@ Last Update: Nov 2025
         }
         
         .feature-icon {
-            width: 48px;
-            height: 48px;
-            background: var(--light-blue);
-            border-radius: 8px;
+            width: 56px;
+            height: 56px;
+            background: linear-gradient(135deg, var(--light-blue) 0%, #dbeafe 100%);
+            border-radius: 12px;
             display: flex;
             align-items: center;
             justify-content: center;
-            margin-bottom: 16px;
+            margin-bottom: 20px;
             color: var(--primary-blue);
+            font-weight: bold;
         }
         
         /* ===== ABOUT SECTION ===== */
@@ -273,45 +282,56 @@ Last Update: Nov 2025
         }
         
         .about-content h2 {
-            font-size: 32px;
+            font-size: 36px;
             font-weight: 700;
             color: var(--text-dark);
-            margin-bottom: 24px;
+            margin-bottom: 28px;
+            background: linear-gradient(135deg, var(--primary-blue) 0%, var(--primary-dark) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
         }
         
         .about-content p {
             color: var(--text-light);
             font-size: 15px;
             line-height: 1.8;
-            margin-bottom: 16px;
+            margin-bottom: 20px;
         }
         
         .stats {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
-            gap: 24px;
-            margin-top: 24px;
+            gap: 32px;
+            margin-top: 36px;
+            padding-top: 32px;
+            border-top: 2px solid var(--border-gray);
         }
         
         .stat-item h3 {
-            font-size: 28px;
+            font-size: 32px;
             font-weight: 700;
-            color: var(--primary-blue);
-            margin-bottom: 8px;
+            background: linear-gradient(135deg, var(--primary-blue) 0%, var(--primary-dark) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 12px;
         }
         
         .stat-item p {
-            font-size: 13px;
+            font-size: 14px;
             color: var(--text-light);
+            font-weight: 500;
         }
         
         .about-image {
-            background: var(--light-blue);
-            border-radius: 12px;
+            background: linear-gradient(135deg, var(--light-blue) 0%, #dbeafe 100%);
+            border-radius: 16px;
             padding: 48px;
             display: flex;
             align-items: center;
             justify-content: center;
+            box-shadow: 0 8px 32px rgba(30, 64, 175, 0.1);
         }
         
         /* ===== CONTACT SECTION ===== */
@@ -353,22 +373,23 @@ Last Update: Nov 2025
         
         .contact-card {
             background: white;
-            padding: 32px 24px;
-            border-radius: 8px;
+            padding: 36px 28px;
+            border-radius: 12px;
             text-align: center;
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
             transition: all 0.3s ease;
         }
         
         .contact-card:hover {
-            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+            box-shadow: 0 12px 32px rgba(30, 64, 175, 0.12);
+            transform: translateY(-6px);
         }
         
         .contact-icon {
-            width: 48px;
-            height: 48px;
-            background: var(--light-blue);
-            border-radius: 8px;
+            width: 56px;
+            height: 56px;
+            background: linear-gradient(135deg, var(--light-blue) 0%, #dbeafe 100%);
+            border-radius: 12px;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -377,29 +398,31 @@ Last Update: Nov 2025
         }
         
         .contact-card h3 {
-            font-size: 16px;
-            font-weight: 600;
+            font-size: 18px;
+            font-weight: 700;
             color: var(--text-dark);
-            margin-bottom: 8px;
+            margin-bottom: 12px;
         }
         
         .contact-card p {
             font-size: 14px;
             color: var(--text-light);
+            font-weight: 500;
         }
         
         /* ===== CTA SECTION ===== */
         .cta-section {
-            background: linear-gradient(135deg, #1e40af 0%, #1e3a8a 100%);
-            border-radius: 12px;
-            padding: 48px 32px;
+            background: linear-gradient(135deg, var(--primary-blue) 0%, var(--primary-dark) 100%);
+            border-radius: 16px;
+            padding: 56px 40px;
             text-align: center;
             color: white;
             margin-top: 60px;
+            box-shadow: 0 16px 40px rgba(30, 64, 175, 0.2);
         }
         
         .cta-section h3 {
-            font-size: 28px;
+            font-size: 32px;
             font-weight: 700;
             margin-bottom: 16px;
         }
@@ -407,10 +430,11 @@ Last Update: Nov 2025
         .cta-section p {
             font-size: 16px;
             opacity: 0.95;
-            margin-bottom: 24px;
+            margin-bottom: 28px;
             max-width: 500px;
             margin-left: auto;
             margin-right: auto;
+            line-height: 1.6;
         }
         
         .cta-section .btn-primary {
@@ -613,14 +637,13 @@ Last Update: Nov 2025
     <!-- Deskripsi: Menampilkan fitur-fitur utama dalam card -->
     <!-- Fitur: 3 feature cards dengan icon dan deskripsi -->
     <!-- Z-index: decoration z-0, cards z-10 -->
-    <section id="features" class="relative overflow-hidden py-20 px-4 sm:px-6 lg:px-8" style="background: linear-gradient(180deg, #ffffff 0%, #f0f9ff 50%, #e0f4ff 100%);">
+    <section id="features" class="relative overflow-hidden py-24 px-4 sm:px-6 lg:px-8" style="background: linear-gradient(180deg, #ffffff 0%, #f0f9ff 50%, #e0f4ff 100%);">
         
         <!-- DECORATIONS (Z-0 / BELAKANG) -->
-        <!-- Deskripsi: Background waves pattern, opacity sangat rendah agar tidak menutupi text -->
-        <div class="absolute inset-0 z-0 opacity-5">
-            <svg class="absolute inset-0 w-full h-full" preserveAspectRatio="none" viewBox="0 0 1200 120">
-                <path d="M0,50 Q300,100 600,50 T1200,50 L1200,120 L0,120 Z" fill="currentColor" class="text-blue-400"/>
-            </svg>
+        <!-- Deskripsi: Background decorative elements -->
+        <div class="absolute inset-0 z-0 opacity-20 pointer-events-none">
+            <div style="position: absolute; top: 50px; left: -100px; width: 300px; height: 300px; background: radial-gradient(circle, rgba(30, 64, 175, 0.3) 0%, transparent 70%); border-radius: 50%;"></div>
+            <div style="position: absolute; bottom: -50px; right: -80px; width: 350px; height: 350px; background: radial-gradient(circle, rgba(30, 144, 255, 0.2) 0%, transparent 70%); border-radius: 50%;"></div>
         </div>
 
         <!-- CONTENT (Z-10 / DEPAN) -->
@@ -675,19 +698,19 @@ Last Update: Nov 2025
     <!-- Deskripsi: Tentang SiData, visi & misi -->
     <!-- Fitur: Informasi perusahaan dengan statistics -->
     <!-- Z-index: decoration z-0, content z-10 -->
-    <section id="about" class="about-section relative overflow-hidden py-20 px-4 sm:px-6 lg:px-8">
+    <section id="about" class="about-section relative overflow-hidden py-24 px-4 sm:px-6 lg:px-8" style="background: linear-gradient(180deg, #ffffff 0%, #f8fafc 50%, #f0f4f8 100%);">
         
         <!-- DECORATIONS (Z-0 / BELAKANG) -->
         <!-- Deskripsi: Decorative gradient blob, opacity rendah -->
-        <div class="absolute inset-0 z-0 opacity-5">
-            <div class="absolute top-0 left-0 w-96 h-96 bg-blue-300 rounded-full blur-3xl"></div>
-            <div class="absolute bottom-0 right-0 w-96 h-96 bg-blue-200 rounded-full blur-3xl"></div>
+        <div class="absolute inset-0 z-0 opacity-20 pointer-events-none">
+            <div style="position: absolute; top: 100px; right: -100px; width: 400px; height: 400px; background: radial-gradient(circle, rgba(30, 144, 255, 0.2) 0%, transparent 70%); border-radius: 50%;"></div>
+            <div style="position: absolute; bottom: 50px; left: -50px; width: 300px; height: 300px; background: radial-gradient(circle, rgba(30, 64, 175, 0.15) 0%, transparent 70%); border-radius: 50%;"></div>
         </div>
 
         <!-- CONTENT (Z-10 / DEPAN) -->
         <!-- Deskripsi: About text, visi misi, statistics -->
         <div class="max-w-7xl mx-auto relative z-10">
-            <h2 class="section-title mb-12">Tentang Kami</h2>
+            <h2 class="section-title mb-16">Tentang Kami</h2>
             
             <div class="about-grid">
                 <!-- Left: Text Content -->
@@ -731,14 +754,13 @@ Last Update: Nov 2025
     <!-- Deskripsi: Hubungi kami section dengan contact info -->
     <!-- Fitur: Contact cards dan CTA button -->
     <!-- Z-index: decoration z-0, content z-10 -->
-    <section id="contact" class="contact-section relative overflow-hidden py-20 px-4 sm:px-6 lg:px-8">
+    <section id="contact" class="contact-section relative overflow-hidden py-24 px-4 sm:px-6 lg:px-8" style="background: linear-gradient(135deg, #f5f7fa 0%, #eef2f7 50%, #ffffff 100%);">
         
         <!-- DECORATIONS (Z-0 / BELAKANG) -->
         <!-- Deskripsi: SVG wave pattern di background, opacity sangat rendah -->
-        <div class="absolute inset-0 z-0 opacity-5">
-            <svg class="absolute inset-0 w-full h-full" preserveAspectRatio="none" viewBox="0 0 1200 120">
-                <path d="M0,30 Q300,0 600,30 T1200,30 L1200,120 L0,120 Z" fill="currentColor" class="text-blue-400"/>
-            </svg>
+        <div class="absolute inset-0 z-0 opacity-15 pointer-events-none">
+            <div style="position: absolute; bottom: -100px; left: -50px; width: 400px; height: 400px; background: radial-gradient(circle, rgba(30, 144, 255, 0.25) 0%, transparent 70%); border-radius: 50%;"></div>
+            <div style="position: absolute; top: 50px; right: -80px; width: 350px; height: 350px; background: radial-gradient(circle, rgba(59, 130, 246, 0.2) 0%, transparent 70%); border-radius: 50%;"></div>
         </div>
 
         <!-- CONTENT (Z-10 / DEPAN) -->
