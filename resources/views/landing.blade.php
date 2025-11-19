@@ -15,20 +15,41 @@ Last Update: Nov 2025
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>SiData - Sistem Informasi Data SMK Wikrama</title>
     @if (file_exists(public_path('build/manifest.json')) || file_exists(public_path('hot')))
-        @vite(['resources/css/app.css', 'resources/css/decorations-fix.css', 'resources/js/app.js'])
+        @vite(['resources/css/app.css', 'resources/js/app.js'])
     @else
         <link href="https://cdn.tailwindcss.com" rel="stylesheet">
-        <link rel="stylesheet" href="{{ asset('css/decorations-fix.css') }}">
     @endif
     <style>
         /* ===== CUSTOM STYLES ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
         html {
             scroll-behavior: smooth;
         }
         
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+        }
+        
+        /* ===== COLOR SCHEME ===== */
+        :root {
+            --primary-blue: #1e40af;
+            --primary-dark: #1e3a8a;
+            --light-blue: #eff6ff;
+            --light-gray: #f8fafc;
+            --text-dark: #1f2937;
+            --text-light: #6b7280;
+            --border-gray: #e5e7eb;
+        }
+        
         /* Gradient text untuk heading */
         .gradient-text {
-            background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+            background: linear-gradient(135deg, #1e40af 0%, #1e3a8a 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
@@ -36,18 +57,398 @@ Last Update: Nov 2025
         
         /* Gradient background untuk accent */
         .gradient-bg {
-            background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+            background: linear-gradient(135deg, #1e40af 0%, #1e3a8a 100%);
         }
         
         /* Feature card dengan hover effect */
         .feature-card {
             transition: all 0.3s ease;
-            border: 2px solid #e5e7eb;
+            border: none;
+            background: white;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
         }
+        
         .feature-card:hover {
-            border-color: #2563eb;
+            box-shadow: 0 10px 25px rgba(30, 64, 175, 0.15);
             transform: translateY(-4px);
-            box-shadow: 0 10px 25px rgba(37, 99, 235, 0.1);
+        }
+        
+        .feature-card h3 {
+            color: var(--text-dark);
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+        
+        .feature-card p {
+            color: var(--text-light);
+            font-size: 14px;
+            line-height: 1.6;
+        }
+        
+        /* ===== BUTTON STYLES ===== */
+        .btn-primary {
+            background: var(--primary-blue);
+            color: white;
+            padding: 10px 24px;
+            border-radius: 6px;
+            border: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+        }
+        
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            box-shadow: 0 4px 12px rgba(30, 64, 175, 0.3);
+        }
+        
+        .btn-secondary {
+            background: white;
+            color: var(--primary-blue);
+            border: 2px solid var(--primary-blue);
+            padding: 8px 22px;
+            border-radius: 6px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+        }
+        
+        .btn-secondary:hover {
+            background: var(--light-blue);
+        }
+        
+        /* ===== SECTION STYLING ===== */
+        .section-title {
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 16px;
+            text-align: center;
+        }
+        
+        .section-subtitle {
+            font-size: 16px;
+            color: var(--text-light);
+            text-align: center;
+            max-width: 600px;
+            margin: 0 auto 40px;
+            line-height: 1.8;
+        }
+        
+        /* ===== NAVBAR STYLING ===== */
+        nav {
+            background: white;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+        
+        nav a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 500;
+            font-size: 14px;
+            transition: color 0.3s ease;
+        }
+        
+        nav a:hover {
+            color: var(--primary-blue);
+        }
+        
+        /* ===== HERO SECTION ===== */
+        .hero-section {
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+            padding-top: 120px;
+            padding-bottom: 60px;
+        }
+        
+        .hero-title {
+            font-size: 48px;
+            font-weight: 700;
+            color: var(--text-dark);
+            line-height: 1.2;
+            margin-bottom: 24px;
+        }
+        
+        .hero-subtitle {
+            font-size: 18px;
+            color: var(--text-light);
+            line-height: 1.8;
+            max-width: 600px;
+            margin-bottom: 32px;
+        }
+        
+        .hero-buttons {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+            margin-bottom: 32px;
+        }
+        
+        .hero-badges {
+            display: flex;
+            gap: 24px;
+            flex-wrap: wrap;
+        }
+        
+        .badge {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+            color: var(--text-light);
+        }
+        
+        .badge-icon {
+            width: 20px;
+            height: 20px;
+            background: #dcfce7;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #15803d;
+            font-weight: bold;
+        }
+        
+        /* ===== FEATURES GRID ===== */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+            margin-top: 40px;
+        }
+        
+        .feature-icon {
+            width: 48px;
+            height: 48px;
+            background: var(--light-blue);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 16px;
+            color: var(--primary-blue);
+        }
+        
+        /* ===== ABOUT SECTION ===== */
+        .about-section {
+            background: white;
+        }
+        
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 48px;
+            align-items: center;
+        }
+        
+        .about-content h2 {
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 24px;
+        }
+        
+        .about-content p {
+            color: var(--text-light);
+            font-size: 15px;
+            line-height: 1.8;
+            margin-bottom: 16px;
+        }
+        
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            margin-top: 24px;
+        }
+        
+        .stat-item h3 {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--primary-blue);
+            margin-bottom: 8px;
+        }
+        
+        .stat-item p {
+            font-size: 13px;
+            color: var(--text-light);
+        }
+        
+        .about-image {
+            background: var(--light-blue);
+            border-radius: 12px;
+            padding: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        /* ===== CONTACT SECTION ===== */
+        .contact-section {
+            background: var(--light-gray);
+        }
+        
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 24px;
+            margin-top: 40px;
+        }
+        
+        .contact-card {
+            background: white;
+            padding: 32px 24px;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+        }
+        
+        .contact-card:hover {
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+        }
+        
+        .contact-icon {
+            width: 48px;
+            height: 48px;
+            background: var(--light-blue);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 16px;
+            color: var(--primary-blue);
+        }
+        
+        .contact-card h3 {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 8px;
+        }
+        
+        .contact-card p {
+            font-size: 14px;
+            color: var(--text-light);
+        }
+        
+        /* ===== CTA SECTION ===== */
+        .cta-section {
+            background: linear-gradient(135deg, #1e40af 0%, #1e3a8a 100%);
+            border-radius: 12px;
+            padding: 48px 32px;
+            text-align: center;
+            color: white;
+            margin-top: 60px;
+        }
+        
+        .cta-section h3 {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+        
+        .cta-section p {
+            font-size: 16px;
+            opacity: 0.95;
+            margin-bottom: 24px;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .cta-section .btn-primary {
+            background: white;
+            color: var(--primary-blue);
+            font-weight: 600;
+        }
+        
+        .cta-section .btn-primary:hover {
+            background: var(--light-blue);
+        }
+        
+        /* ===== FOOTER STYLING ===== */
+        footer {
+            background: #111827;
+            color: #d1d5db;
+            padding: 48px 0 24px;
+        }
+        
+        footer a {
+            color: #d1d5db;
+            text-decoration: none;
+            transition: color 0.3s ease;
+            font-size: 14px;
+        }
+        
+        footer a:hover {
+            color: white;
+        }
+        
+        footer h4 {
+            color: white;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 16px;
+        }
+        
+        footer ul {
+            list-style: none;
+        }
+        
+        footer li {
+            margin-bottom: 12px;
+        }
+        
+        .footer-top {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 32px;
+            margin-bottom: 32px;
+            border-bottom: 1px solid #374151;
+            padding-bottom: 32px;
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            font-size: 13px;
+            color: #6b7280;
+        }
+        
+        .footer-bottom a {
+            color: #60a5fa;
+        }
+        
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 36px;
+            }
+            
+            .section-title {
+                font-size: 28px;
+            }
+            
+            .about-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .stats {
+                grid-template-columns: 1fr;
+            }
+            
+            .hero-buttons {
+                flex-direction: column;
+            }
+            
+            .hero-badges {
+                flex-direction: column;
+                gap: 12px;
+            }
         }
     </style>
 </head>
@@ -60,28 +461,28 @@ Last Update: Nov 2025
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex justify-between items-center h-16">
                 <!-- Logo & Branding -->
-                <div class="flex items-center space-x-2">
+                <div class="flex items-center space-x-3">
                     <div class="w-10 h-10 gradient-bg rounded-lg flex items-center justify-center">
-                        <span class="text-white font-bold text-lg">SD</span>
+                        <span class="text-white font-bold text-lg">SI</span>
                     </div>
                     <div>
-                        <h1 class="text-xl font-bold gradient-text">SiData</h1>
-                        <p class="text-xs text-gray-600">SMK Wikrama</p>
+                        <h1 class="text-lg font-bold text-gray-900">SiData</h1>
+                        <p class="text-xs text-gray-500">SMK Wikrama</p>
                     </div>
                 </div>
 
                 <!-- Navigation Links & Auth Buttons -->
-                <div class="flex items-center space-x-4">
-                    <a href="#hero" class="text-gray-700 hover:text-blue-600 transition">Beranda</a>
-                    <a href="#features" class="text-gray-700 hover:text-blue-600 transition">Fitur</a>
-                    <a href="#about" class="text-gray-700 hover:text-blue-600 transition">Tentang</a>
-                    <a href="#contact" class="text-gray-700 hover:text-blue-600 transition">Kontak</a>
+                <div class="flex items-center space-x-6">
+                    <a href="#hero" class="text-gray-700 hover:text-blue-700 transition">Beranda</a>
+                    <a href="#features" class="text-gray-700 hover:text-blue-700 transition">Fitur</a>
+                    <a href="#about" class="text-gray-700 hover:text-blue-700 transition">Tentang</a>
+                    <a href="#contact" class="text-gray-700 hover:text-blue-700 transition">Kontak</a>
                     @auth
-                        <a href="{{ route('dashboard') }}" class="gradient-bg text-white px-6 py-2 rounded-lg hover:shadow-lg transition">
+                        <a href="{{ route('dashboard') }}" class="btn-primary">
                             Dashboard
                         </a>
                     @else
-                        <a href="{{ route('login') }}" class="gradient-bg text-white px-6 py-2 rounded-lg hover:shadow-lg transition">
+                        <a href="{{ route('login') }}" class="btn-primary">
                             Sign In
                         </a>
                     @endauth
@@ -94,7 +495,7 @@ Last Update: Nov 2025
     <!-- Deskripsi: Hero section dengan background gradient dan text besar -->
     <!-- Fitur: Decorations di belakang, text di depan, call-to-action button -->
     <!-- Z-index: decoration z-0, content z-10 -->
-    <section id="hero" class="relative overflow-hidden pt-32 pb-20 bg-gradient-to-br from-blue-50 to-indigo-100 mt-16">
+    <section id="hero" class="hero-section relative overflow-hidden">
         
         <!-- DECORATIONS (Z-0 / BELAKANG) -->
         <!-- Deskripsi: Background decorative circles, opacity rendah agar tidak mengganggu teks -->
@@ -102,37 +503,35 @@ Last Update: Nov 2025
             <!-- Circle kiri atas -->
             <div class="absolute -top-40 -left-40 w-80 h-80 bg-blue-400 rounded-full blur-3xl"></div>
             <!-- Circle kanan bawah -->
-            <div class="absolute -bottom-40 -right-40 w-80 h-80 bg-indigo-400 rounded-full blur-3xl"></div>
-            <!-- Circle tengah -->
-            <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-purple-400 rounded-full blur-3xl"></div>
+            <div class="absolute -bottom-40 -right-40 w-80 h-80 bg-blue-300 rounded-full blur-3xl"></div>
         </div>
 
         <!-- CONTENT (Z-10 / DEPAN) -->
         <!-- Deskripsi: Hero text, heading, subtitle, CTA button -->
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-            <div class="text-center">
+            <div>
                 <!-- Main Heading -->
-                <h2 class="text-5xl sm:text-6xl font-bold mb-6 text-gray-900">
+                <h1 class="hero-title">
                     Selamat Datang di <span class="gradient-text">SiData</span>
-                </h2>
+                </h1>
 
                 <!-- Subtitle -->
-                <p class="text-xl text-gray-600 mb-8 max-w-2xl mx-auto">
+                <p class="hero-subtitle">
                     Solusi terbaik untuk mengelola dan mengakses data di SMK Wikrama. Sistem informasi yang inovatif, efektif, dan mudah digunakan.
                 </p>
 
                 <!-- CTA Buttons -->
-                <div class="flex flex-col sm:flex-row gap-4 justify-center mb-8">
+                <div class="hero-buttons">
                     @auth
-                        <a href="{{ route('dashboard') }}" class="gradient-bg text-white px-8 py-3 rounded-lg font-semibold hover:shadow-lg transition">
+                        <a href="{{ route('dashboard') }}" class="btn-primary">
                             Ke Dashboard
                         </a>
                     @else
-                        <a href="{{ route('login') }}" class="gradient-bg text-white px-8 py-3 rounded-lg font-semibold hover:shadow-lg transition">
+                        <a href="{{ route('login') }}" class="btn-primary">
                             Masuk Sekarang
                         </a>
                         @if (Route::has('register'))
-                            <a href="{{ route('register') }}" class="border-2 border-blue-600 text-blue-600 px-8 py-3 rounded-lg font-semibold hover:bg-blue-50 transition">
+                            <a href="{{ route('register') }}" class="btn-secondary">
                                 Daftar
                             </a>
                         @endif
@@ -140,18 +539,18 @@ Last Update: Nov 2025
                 </div>
 
                 <!-- Trust Badges -->
-                <div class="flex flex-col sm:flex-row justify-center gap-8">
-                    <div class="flex items-center gap-2">
-                        <svg class="w-5 h-5 text-green-600" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
-                        <span class="text-gray-700">Gratis & Aman</span>
+                <div class="hero-badges">
+                    <div class="badge">
+                        <span class="badge-icon">✓</span>
+                        <span>Gratis & Aman</span>
                     </div>
-                    <div class="flex items-center gap-2">
-                        <svg class="w-5 h-5 text-green-600" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
-                        <span class="text-gray-700">Akses Mudah</span>
+                    <div class="badge">
+                        <span class="badge-icon">✓</span>
+                        <span>Akses Mudah</span>
                     </div>
-                    <div class="flex items-center gap-2">
-                        <svg class="w-5 h-5 text-green-600" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
-                        <span class="text-gray-700">Responsif</span>
+                    <div class="badge">
+                        <span class="badge-icon">✓</span>
+                        <span>Responsif</span>
                     </div>
                 </div>
             </div>
@@ -176,47 +575,45 @@ Last Update: Nov 2025
         <!-- Deskripsi: Features heading dan 3 feature cards -->
         <div class="max-w-7xl mx-auto relative z-10">
             <!-- Section Header -->
-            <div class="text-center mb-16">
-                <h2 class="text-4xl font-bold mb-4 text-gray-900">Kenapa Pilih SiData?</h2>
-                <p class="text-xl text-gray-600">
-                    Kami berkomitmen untuk memberikan solusi yang inovatif dan efektif untuk kebutuhan pengelolaan data sekolah
-                </p>
-            </div>
+            <h2 class="section-title">Kenapa Pilih SiData?</h2>
+            <p class="section-subtitle">
+                Kami berkomitmen untuk memberikan solusi yang inovatif dan efektif untuk kebutuhan pengelolaan data sekolah, menyediakan Anda dengan akses mudah ke berbagai informasi penting.
+            </p>
 
             <!-- Feature Cards Grid -->
-            <div class="grid md:grid-cols-3 gap-8">
+            <div class="features-grid">
                 
-                <!-- Card 1: Manajemen Siswa -->
-                <div class="feature-card p-8 rounded-xl bg-gradient-to-br from-blue-50 to-blue-100">
-                    <div class="w-12 h-12 bg-blue-600 rounded-lg flex items-center justify-center mb-4">
-                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-2a6 6 0 0112 0v2zm0 0h6v-2a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"/>
+                <!-- Card 1: Akses Mudah -->
+                <div class="feature-card p-8 rounded-lg">
+                    <div class="feature-icon">
+                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M11 3a1 1 0 10-2 0v1a1 1 0 102 0V3zM15.657 5.757a1 1 0 00-1.414-1.414l-.707.707a1 1 0 001.414 1.414l.707-.707zM18 10a1 1 0 01-1 1h-1a1 1 0 110-2h1a1 1 0 011 1zM15.657 14.243a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414l.707.707zM11 17a1 1 0 102 0v-1a1 1 0 10-2 0v1zM5.757 15.657a1 1 0 00-1.414-1.414l-.707.707a1 1 0 001.414 1.414l.707-.707zM3 10a1 1 0 01-1-1V8a1 1 0 012 0v1a1 1 0 01-1 1zM5.757 5.757a1 1 0 00-1.414 1.414l.707.707a1 1 0 001.414-1.414l-.707-.707z"/>
                         </svg>
                     </div>
-                    <h3 class="text-xl font-bold mb-2 text-gray-900">Manajemen Siswa</h3>
-                    <p class="text-gray-700">Kelola data siswa dengan mudah, lengkap dengan filter berdasarkan jurusan dan kelas</p>
+                    <h3>Akses Mudah</h3>
+                    <p>Memberikan kesempatan untuk mendapatkan data dengan cepat dan tanpa hambatan</p>
                 </div>
 
-                <!-- Card 2: Manajemen Guru -->
-                <div class="feature-card p-8 rounded-xl bg-gradient-to-br from-indigo-50 to-indigo-100">
-                    <div class="w-12 h-12 bg-indigo-600 rounded-lg flex items-center justify-center mb-4">
-                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z"/>
+                <!-- Card 2: Kolaborasi -->
+                <div class="feature-card p-8 rounded-lg">
+                    <div class="feature-icon">
+                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M13 6a3 3 0 11-6 0 3 3 0 016 0zM18 8a2 2 0 11-4 0 2 2 0 014 0zM14 15a4 4 0 00-8 0v4h8v-4zM6 8a2 2 0 11-4 0 2 2 0 014 0zM16 18v-3a5.972 5.972 0 00-.75-2.906A3.005 3.005 0 0119 15v3h-3zM4.75 12.094A5.973 5.973 0 004 15v3H1v-3a3 3 0 013.75-2.906z"/>
                         </svg>
                     </div>
-                    <h3 class="text-xl font-bold mb-2 text-gray-900">Manajemen Guru</h3>
-                    <p class="text-gray-700">Kelola data guru dengan informasi lengkap seperti NIP, mata pelajaran, dan kontak</p>
+                    <h3>Kolaborasi</h3>
+                    <p>Memberikan fasilitas kolaborasi yang lancar antara berbagai siswa, guru, dan administrasi</p>
                 </div>
 
-                <!-- Card 3: Manajemen Kelas & Jurusan -->
-                <div class="feature-card p-8 rounded-xl bg-gradient-to-br from-purple-50 to-purple-100">
-                    <div class="w-12 h-12 bg-purple-600 rounded-lg flex items-center justify-center mb-4">
-                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"/>
+                <!-- Card 3: Efisien -->
+                <div class="feature-card p-8 rounded-lg">
+                    <div class="feature-icon">
+                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M4 4a2 2 0 00-2 2v4a2 2 0 002 2V6h10a2 2 0 00-2-2H4zm2 6a2 2 0 012-2h8a2 2 0 012 2v4a2 2 0 01-2 2H8a2 2 0 01-2-2v-4zm6 4a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd"/>
                         </svg>
                     </div>
-                    <h3 class="text-xl font-bold mb-2 text-gray-900">Kelas & Jurusan</h3>
-                    <p class="text-gray-700">Organisir struktur sekolah dengan mengelola jurusan dan kelas secara efisien</p>
+                    <h3>Efisien</h3>
+                    <p>Menawarkan solusi yang dapat menghemat waktu dan upaya dengan pengelolaan informasi yang praktis</p>
                 </div>
             </div>
         </div>
@@ -226,50 +623,52 @@ Last Update: Nov 2025
     <!-- Deskripsi: Tentang SiData, visi & misi -->
     <!-- Fitur: Informasi perusahaan dengan statistics -->
     <!-- Z-index: decoration z-0, content z-10 -->
-    <section id="about" class="relative overflow-hidden py-20 px-4 sm:px-6 lg:px-8 bg-gradient-to-r from-gray-50 to-gray-100">
+    <section id="about" class="about-section relative overflow-hidden py-20 px-4 sm:px-6 lg:px-8">
         
         <!-- DECORATIONS (Z-0 / BELAKANG) -->
         <!-- Deskripsi: Decorative gradient blob, opacity rendah -->
         <div class="absolute inset-0 z-0 opacity-5">
-            <div class="absolute top-0 left-0 w-96 h-96 bg-blue-300 rounded-full blur-3xl mix-blend-multiply"></div>
-            <div class="absolute bottom-0 right-0 w-96 h-96 bg-pink-300 rounded-full blur-3xl mix-blend-multiply"></div>
+            <div class="absolute top-0 left-0 w-96 h-96 bg-blue-300 rounded-full blur-3xl"></div>
+            <div class="absolute bottom-0 right-0 w-96 h-96 bg-blue-200 rounded-full blur-3xl"></div>
         </div>
 
         <!-- CONTENT (Z-10 / DEPAN) -->
         <!-- Deskripsi: About text, visi misi, statistics -->
         <div class="max-w-7xl mx-auto relative z-10">
-            <div class="grid md:grid-cols-2 gap-12 items-center">
+            <h2 class="section-title mb-12">Tentang Kami</h2>
+            
+            <div class="about-grid">
                 <!-- Left: Text Content -->
-                <div>
-                    <h2 class="text-4xl font-bold mb-6 text-gray-900">Tentang SiData</h2>
-                    <p class="text-gray-700 mb-4 text-lg">
-                        SiData adalah platform manajemen data terintegrasi untuk SMK Wikrama yang membantu mengelola informasi siswa, guru, kelas, dan jurusan dengan lebih efisien.
+                <div class="about-content">
+                    <p>
+                        Selamat datang di <strong>SIDATA</strong>, Sistem Informasi Data untuk SMK Wikrama Bogor. Website ini dirancang sebagai wadah komprehensif untuk mengelola data peserta didik, guru, dan staf di SMK Wikrama.
                     </p>
-                    <p class="text-gray-700 mb-6 text-lg">
-                        Dengan interface yang user-friendly dan fitur-fitur lengkap, SiData memudahkan administrator untuk mengorganisir dan mengakses data sekolah kapan saja.
+                    <p>
+                        Dengan tujuan utama memfasilitasi kelola data yang optimal, SIDATA menyediakan solusi yang menjembatani kebutuhan seluruh komunitas pendidikan di SMK Wikrama Bogor.
                     </p>
-                    <div class="flex gap-8">
-                        <div>
-                            <h3 class="text-2xl font-bold gradient-text">100+</h3>
-                            <p class="text-gray-600">Pengguna Aktif</p>
+                    
+                    <div class="stats">
+                        <div class="stat-item">
+                            <h3>100+</h3>
+                            <p>Pengguna Aktif</p>
                         </div>
-                        <div>
-                            <h3 class="text-2xl font-bold gradient-text">1K+</h3>
-                            <p class="text-gray-600">Data Tersimpan</p>
+                        <div class="stat-item">
+                            <h3>1K+</h3>
+                            <p>Data Tersimpan</p>
                         </div>
-                        <div>
-                            <h3 class="text-2xl font-bold gradient-text">99%</h3>
-                            <p class="text-gray-600">Uptime</p>
+                        <div class="stat-item">
+                            <h3>99%</h3>
+                            <p>Uptime</p>
                         </div>
                     </div>
                 </div>
 
                 <!-- Right: Icon/Illustration -->
-                <div class="bg-white rounded-2xl p-12 shadow-lg">
-                    <svg class="w-full h-auto" viewBox="0 0 200 200" fill="none">
-                        <rect x="20" y="20" width="160" height="160" rx="20" class="stroke-blue-600" stroke-width="2"/>
-                        <circle cx="100" cy="60" r="20" class="fill-blue-600"/>
-                        <path d="M 70 100 L 130 100 M 70 130 L 130 130" class="stroke-blue-600" stroke-width="2" stroke-linecap="round"/>
+                <div class="about-image">
+                    <svg class="w-full h-auto" style="max-width: 300px;" viewBox="0 0 200 200" fill="none">
+                        <rect x="20" y="20" width="160" height="160" rx="20" class="stroke-blue-700" stroke-width="2"/>
+                        <circle cx="100" cy="60" r="20" class="fill-blue-700"/>
+                        <path d="M 70 100 L 130 100 M 70 130 L 130 130" class="stroke-blue-700" stroke-width="2" stroke-linecap="round"/>
                     </svg>
                 </div>
             </div>
@@ -280,13 +679,13 @@ Last Update: Nov 2025
     <!-- Deskripsi: Hubungi kami section dengan contact info -->
     <!-- Fitur: Contact cards dan CTA button -->
     <!-- Z-index: decoration z-0, content z-10 -->
-    <section id="contact" class="relative overflow-hidden py-20 px-4 sm:px-6 lg:px-8 bg-white">
+    <section id="contact" class="contact-section relative overflow-hidden py-20 px-4 sm:px-6 lg:px-8">
         
         <!-- DECORATIONS (Z-0 / BELAKANG) -->
         <!-- Deskripsi: SVG wave pattern di background, opacity sangat rendah -->
         <div class="absolute inset-0 z-0 opacity-5">
             <svg class="absolute inset-0 w-full h-full" preserveAspectRatio="none" viewBox="0 0 1200 120">
-                <path d="M0,30 Q300,0 600,30 T1200,30 L1200,120 L0,120 Z" fill="currentColor" class="text-indigo-400"/>
+                <path d="M0,30 Q300,0 600,30 T1200,30 L1200,120 L0,120 Z" fill="currentColor" class="text-blue-400"/>
             </svg>
         </div>
 
@@ -294,59 +693,59 @@ Last Update: Nov 2025
         <!-- Deskripsi: Contact heading, info cards, CTA -->
         <div class="max-w-7xl mx-auto relative z-10">
             <!-- Section Header -->
-            <div class="text-center mb-16">
-                <h2 class="text-4xl font-bold mb-4 text-gray-900">Hubungi Kami</h2>
-                <p class="text-xl text-gray-600">Punya pertanyaan? Kami siap membantu Anda</p>
-            </div>
+            <h2 class="section-title">Kontak</h2>
+            <p class="section-subtitle">
+                Hubungi kami untuk informasi lebih lanjut atau bantuan
+            </p>
 
             <!-- Contact Cards Grid -->
-            <div class="grid md:grid-cols-3 gap-8 mb-12">
+            <div class="contact-grid">
                 
                 <!-- Card 1: Email -->
-                <div class="bg-blue-50 p-8 rounded-xl text-center">
-                    <div class="w-12 h-12 bg-blue-600 rounded-lg flex items-center justify-center mx-auto mb-4">
-                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                <div class="contact-card">
+                    <div class="contact-icon">
+                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z"/>
+                            <path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z"/>
                         </svg>
                     </div>
-                    <h3 class="text-lg font-bold mb-2 text-gray-900">Email</h3>
-                    <p class="text-gray-700">info@smkwikrama.sch.id</p>
+                    <h3>Email</h3>
+                    <p>prohumasi@smkwikrama.sch.id</p>
                 </div>
 
                 <!-- Card 2: Phone -->
-                <div class="bg-indigo-50 p-8 rounded-xl text-center">
-                    <div class="w-12 h-12 bg-indigo-600 rounded-lg flex items-center justify-center mx-auto mb-4">
-                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 00.948.684l1.498 7.492a1 1 0 00.502.756l4.618 2.311a1 1 0 001.497-1.035l-1.293-7.758A1 1 0 0015.28 2H12a2 2 0 00-2 2v10a2 2 0 002 2h3m-6 0a2 2 0 012-2h.01a2 2 0 012 2m-6 0a2 2 0 01-2-2m0 0V5a2 2 0 012-2h.01a2 2 0 012 2m0 0a2 2 0 012 2v10a2 2 0 002 2"/>
+                <div class="contact-card">
+                    <div class="contact-icon">
+                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.766l.296 1.486a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.762 5.762l1.13-2.257a1 1 0 011.21-.502l1.486.296a1 1 0 01.766.986V17a1 1 0 01-1 1h-2.06C7.93 17.87 1.13 11.07.87 3.06V3z"/>
                         </svg>
                     </div>
-                    <h3 class="text-lg font-bold mb-2 text-gray-900">Telepon</h3>
-                    <p class="text-gray-700">(021) 123-4567</p>
+                    <h3>Telepon</h3>
+                    <p>082221718035</p>
                 </div>
 
                 <!-- Card 3: Address -->
-                <div class="bg-purple-50 p-8 rounded-xl text-center">
-                    <div class="w-12 h-12 bg-purple-600 rounded-lg flex items-center justify-center mx-auto mb-4">
-                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                <div class="contact-card">
+                    <div class="contact-icon">
+                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd"/>
                         </svg>
                     </div>
-                    <h3 class="text-lg font-bold mb-2 text-gray-900">Lokasi</h3>
-                    <p class="text-gray-700">Jakarta, Indonesia</p>
+                    <h3>Lokasi</h3>
+                    <p>Jl. Raya Wangun Kelurahan Sindangsari 16720</p>
                 </div>
             </div>
 
             <!-- CTA Section -->
-            <div class="bg-gradient-to-r from-blue-600 to-indigo-600 rounded-2xl p-12 text-center text-white">
-                <h3 class="text-2xl font-bold mb-4">Siap Memulai?</h3>
-                <p class="text-xl mb-6 opacity-90">Bergabunglah dengan SiData untuk manajemen data yang lebih baik</p>
+            <div class="cta-section">
+                <h3>Siap Memulai?</h3>
+                <p>Bergabunglah dengan SiData untuk manajemen data yang lebih baik dan efisien</p>
                 @guest
-                    <a href="{{ route('register') }}" class="inline-block bg-white text-blue-600 px-8 py-3 rounded-lg font-semibold hover:bg-gray-100 transition">
+                    <a href="{{ route('register') }}" class="btn-primary">
                         Daftar Sekarang
                     </a>
                 @else
-                    <a href="{{ route('dashboard') }}" class="inline-block bg-white text-blue-600 px-8 py-3 rounded-lg font-semibold hover:bg-gray-100 transition">
+                    <a href="{{ route('dashboard') }}" class="btn-primary">
                         Ke Dashboard
                     </a>
                 @endguest
@@ -357,50 +756,50 @@ Last Update: Nov 2025
     <!-- ===== SECTION 6: FOOTER ===== -->
     <!-- Deskripsi: Footer dengan copyright dan links -->
     <!-- Z-index: normal (tidak perlu z-index tinggi) -->
-    <footer class="bg-gray-900 text-gray-300 py-12">
+    <footer>
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid md:grid-cols-4 gap-8 mb-8">
+            <div class="footer-top">
                 
                 <!-- Column 1: Brand -->
                 <div>
-                    <h4 class="font-bold text-white mb-4">SiData</h4>
-                    <p class="text-sm">Sistem Informasi Data untuk SMK Wikrama</p>
+                    <h4>SiData</h4>
+                    <p style="font-size: 13px; color: #9ca3af;">Sistem Informasi Data untuk SMK Wikrama Bogor</p>
                 </div>
 
                 <!-- Column 2: Product -->
                 <div>
-                    <h4 class="font-bold text-white mb-4">Produk</h4>
-                    <ul class="space-y-2 text-sm">
-                        <li><a href="#features" class="hover:text-white transition">Fitur</a></li>
-                        <li><a href="#" class="hover:text-white transition">Pricing</a></li>
-                        <li><a href="#" class="hover:text-white transition">Dokumentasi</a></li>
+                    <h4>Produk</h4>
+                    <ul>
+                        <li><a href="#features">Fitur</a></li>
+                        <li><a href="#">Dokumentasi</a></li>
+                        <li><a href="#">Dukungan</a></li>
                     </ul>
                 </div>
 
                 <!-- Column 3: Company -->
                 <div>
-                    <h4 class="font-bold text-white mb-4">Perusahaan</h4>
-                    <ul class="space-y-2 text-sm">
-                        <li><a href="#about" class="hover:text-white transition">Tentang</a></li>
-                        <li><a href="#contact" class="hover:text-white transition">Kontak</a></li>
-                        <li><a href="#" class="hover:text-white transition">Blog</a></li>
+                    <h4>Perusahaan</h4>
+                    <ul>
+                        <li><a href="#about">Tentang</a></li>
+                        <li><a href="#contact">Kontak</a></li>
+                        <li><a href="#">Blog</a></li>
                     </ul>
                 </div>
 
                 <!-- Column 4: Legal -->
                 <div>
-                    <h4 class="font-bold text-white mb-4">Legal</h4>
-                    <ul class="space-y-2 text-sm">
-                        <li><a href="#" class="hover:text-white transition">Privacy</a></li>
-                        <li><a href="#" class="hover:text-white transition">Terms</a></li>
-                        <li><a href="#" class="hover:text-white transition">License</a></li>
+                    <h4>Legal</h4>
+                    <ul>
+                        <li><a href="#">Kebijakan Privasi</a></li>
+                        <li><a href="#">Syarat & Ketentuan</a></li>
+                        <li><a href="#">Lisensi</a></li>
                     </ul>
                 </div>
             </div>
 
             <!-- Footer Bottom -->
-            <div class="border-t border-gray-700 pt-8 mt-8 text-center text-sm">
-                <p>&copy; 2025 SiData. Semua hak dilindungi. | Dibuat dengan ❤️ untuk SMK Wikrama</p>
+            <div class="footer-bottom">
+                <p>&copy; <a href="#">GEN-19 PPLG</a>. All Rights Reserved</p>
             </div>
         </div>
     </footer>
