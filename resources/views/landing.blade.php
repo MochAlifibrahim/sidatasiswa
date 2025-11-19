@@ -178,6 +178,28 @@ Last Update: Nov 2025
             gap: 12px;
             min-width: fit-content;
         }
+
+        nav .flex > div:first-child div:last-child {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        nav .flex > div:first-child div:last-child span {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--primary-blue);
+            line-height: 1;
+            letter-spacing: -0.5px;
+        }
+
+        nav .flex > div:first-child div:last-child p {
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--text-light);
+            letter-spacing: 0.5px;
+            margin: 0;
+        }
         
         /* Nav links section */
         nav .flex > div:last-child {
@@ -559,12 +581,16 @@ Last Update: Nov 2025
             <div class="flex justify-between items-center h-20">
                 <!-- Logo & Branding Section -->
                 <div class="flex items-center">
-                    <div class="w-11 h-11 gradient-bg rounded-lg flex items-center justify-center flex-shrink-0">
-                        <span class="text-white font-bold text-lg">SI</span>
+                    <!-- SI Logo Icon -->
+                    <div class="w-12 h-12 gradient-bg rounded-lg flex items-center justify-center flex-shrink-0">
+                        <span class="text-white font-bold text-xl">SI</span>
                     </div>
-                    <div class="ml-3">
-                        <h1 class="text-lg font-bold text-gray-900 leading-tight">SiData</h1>
-                        <p class="text-xs text-gray-500 leading-tight">SMK Wikrama</p>
+                    <!-- Branding Text -->
+                    <div class="ml-4">
+                        <div class="text-lg font-bold text-gray-900 leading-none">
+                            <span class="block" style="color: var(--primary-blue);">SiData</span>
+                        </div>
+                        <p class="text-xs font-semibold text-gray-600" style="letter-spacing: 0.5px; margin-top: 2px;">SMK WIKRAMA</p>
                     </div>
                 </div>
 
